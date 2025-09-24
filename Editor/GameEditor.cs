@@ -12,6 +12,11 @@ namespace Editor
 
         private FormEditor m_parent; //reference to the windows form
 
+        private Camera m_camera;
+        private Models m_teapot;
+        private Effect m_myShader;
+        private Texture m_metalTexture;
+
         public GameEditor() //base constructor
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -32,13 +37,20 @@ namespace Editor
         protected override void Initialize()
         {
             // TODO: Add your initialization logic here
+            //add a camera
+            m_camera = new Camera(new Vector3(0, 1, 1), _graphics.GraphicsDevice.Viewport.AspectRatio);
 
             base.Initialize();
         }
 
         protected override void LoadContent()
         {
-            _spriteBatch = new SpriteBatch(GraphicsDevice);
+            //_spriteBatch = new SpriteBatch(GraphicsDevice);
+
+            m_myShader = Content.Load<Effect>("MyShader");
+            m_metalTexture = Content.Load<Texture>("Metal");
+            m_teapot = new Models(Content.Load<Model>("Teapot"), m_metalTexture, Vector3.Zero, 1);
+            m_teapot.SetShader(m_myShader);
 
             // TODO: use this.Content to load your game content here
         }
@@ -55,6 +67,7 @@ namespace Editor
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
             // TODO: Add your drawing code here
+            m_teapot.Render(m_camera.View, m_camera.Projection);
 
             base.Draw(gameTime);
         }

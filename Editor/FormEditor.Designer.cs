@@ -29,10 +29,10 @@
         private void InitializeComponent()
         {
             menuStrip1 = new System.Windows.Forms.MenuStrip();
-            splitContainer = new System.Windows.Forms.SplitContainer();
-            statusStrip1 = new System.Windows.Forms.StatusStrip();
             fileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             exitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            splitContainer = new System.Windows.Forms.SplitContainer();
+            statusStrip1 = new System.Windows.Forms.StatusStrip();
             toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer).BeginInit();
@@ -49,25 +49,6 @@
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
             // 
-            // splitContainer
-            // 
-            splitContainer.Dock = System.Windows.Forms.DockStyle.Fill;
-            splitContainer.Location = new System.Drawing.Point(0, 24);
-            splitContainer.Name = "splitContainer";
-            splitContainer.Size = new System.Drawing.Size(800, 404);
-            splitContainer.SplitterDistance = 266;
-            splitContainer.TabIndex = 1;
-            // 
-            // statusStrip1
-            // 
-            statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { toolStripStatusLabel1 });
-            statusStrip1.Location = new System.Drawing.Point(0, 428);
-            statusStrip1.Name = "statusStrip1";
-            statusStrip1.Size = new System.Drawing.Size(800, 22);
-            statusStrip1.TabIndex = 0;
-            statusStrip1.Text = "ToolStrip";
-            statusStrip1.ItemClicked += statusStrip1_ItemClicked;
-            // 
             // fileToolStripMenuItem
             // 
             fileToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { exitToolStripMenuItem });
@@ -81,6 +62,25 @@
             exitToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             exitToolStripMenuItem.Text = "Exit";
             exitToolStripMenuItem.Click += exitToolStripMenuItem_Click;
+            // 
+            // splitContainer
+            // 
+            splitContainer.Dock = System.Windows.Forms.DockStyle.Fill;
+            splitContainer.Location = new System.Drawing.Point(0, 24);
+            splitContainer.Name = "splitContainer";
+            splitContainer.Size = new System.Drawing.Size(800, 404);
+            splitContainer.SplitterDistance = 600;
+            splitContainer.TabIndex = 1;
+            // 
+            // statusStrip1
+            // 
+            statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { toolStripStatusLabel1 });
+            statusStrip1.Location = new System.Drawing.Point(0, 428);
+            statusStrip1.Name = "statusStrip1";
+            statusStrip1.Size = new System.Drawing.Size(800, 22);
+            statusStrip1.TabIndex = 0;
+            statusStrip1.Text = "ToolStrip";
+            statusStrip1.ItemClicked += statusStrip1_ItemClicked;
             // 
             // toolStripStatusLabel1
             // 
