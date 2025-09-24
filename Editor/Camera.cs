@@ -18,7 +18,7 @@ namespace Editor
 
         public Camera(Vector3 _position, float _aspectRatio)
         {
-            
+            Update(_position, _aspectRatio);
         }
 
         public void Update(Vector3 _position, float _aspectRatio)

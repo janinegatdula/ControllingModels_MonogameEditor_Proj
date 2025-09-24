@@ -29,7 +29,7 @@ namespace Editor
         {
             Mesh = _model;
             Texture = _texture;
-            Position = _position;
+            m_position = _position;
             Scale = _scale;
         }
 
@@ -47,10 +47,7 @@ namespace Editor
 
         public Matrix GetTransform()
         {
-            return
-                Matrix.CreateScale(Scale) *
-                Matrix.CreateFromYawPitchRoll(Rotation.Y, Rotation.X, Rotation.Z) *
-                Matrix.CreateTranslation(Position);
+            return Matrix.CreateScale(Scale) * Matrix.CreateFromYawPitchRoll(Rotation.Y, Rotation.X, Rotation.Z) * Matrix.CreateTranslation(Position);
         }
 
         public void Render(Matrix _view, Matrix _projection)
