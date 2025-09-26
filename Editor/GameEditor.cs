@@ -7,12 +7,15 @@ namespace Editor
 {
     public class GameEditor : Game
     {
+        internal Project Project { get; set; } //remove level line, add project
+
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
 
         private FormEditor m_parent; //reference to the windows form
 
-        private Level m_level;
+        //private Level m_level;
+
 
        /* private Camera m_camera;
         private Models m_teapot;
@@ -57,9 +60,9 @@ namespace Editor
             m_teapot = new Models(Content.Load<Model>("Teapot"), m_metalTexture, Vector3.Zero, 1);
             m_teapot.SetShader(m_myShader);*/
 
-            m_level = new();
+            /*m_level = new();
             m_level.LoadContent(Content);
-            AdjustAspectRatio();
+            AdjustAspectRatio();*/
 
             // TODO: use this.Content to load your game content here
         }
@@ -78,14 +81,18 @@ namespace Editor
             // TODO: Add your drawing code here
             //m_teapot.Render(m_camera.View, m_camera.Projection);
 
-            m_level.Render();
+            //m_level.Render();
+
+            if (Project != null) Project.Render();
 
             base.Draw(gameTime);
         }
 
         public void AdjustAspectRatio()
         {
-            Camera c = m_level.GetCamera();
+            if (Project == null) return;
+         
+            Camera c = Project.CurrentLevel.GetCamera();
             c.Update(c.Position, _graphics.GraphicsDevice.Viewport.AspectRatio);
         }
     }
