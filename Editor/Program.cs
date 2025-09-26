@@ -1,6 +1,7 @@
 ﻿using System;
 using Editor;
 using System.Threading;
+using Editor.Editor;
 
 //set STA for openfiledialog to work
 Thread.CurrentThread.SetApartmentState(ApartmentState.Unknown);

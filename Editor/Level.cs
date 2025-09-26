@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,7 +9,7 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 namespace Editor
 {
-    internal class Level
+    internal class Level : ISerializable
     {
         //accessors
         public Camera GetCamera() { return m_camera; }
@@ -21,8 +22,9 @@ namespace Editor
 
         public void LoadContent(ContentManager _content)
         {
-            Models teapot = new(_content.Load<Model>("Teapot"), _content.Load<Texture>("Metal"), Vector3.Zero, 1.0f);
-            teapot.SetShader(_content.Load<Effect>("MyShader"));
+            //Models teapot = new(_content.Load<Model>("Teapot"), _content.Load<Texture>("Metal"), Vector3.Zero, 1.0f);
+            Models teapot = new(_content, "Teapot", "Metal", "MyShader", Vector3.Zero, 1.0f);
+            //teapot.SetShader(_content.Load<Effect>("MyShader"));
             AddModel(teapot);
         }
 
@@ -37,6 +39,28 @@ namespace Editor
             {
                 m.Render(m_camera.View, m_camera.Projection);
             }
+        }
+
+        public void Serialize(BinaryWriter _stream)
+        {
+            _stream.Write(m_models.Count);
+            foreach (var model in m_models)
+            {
+                model.Serialize(_stream);
+            }
+            m_camera.Serialize(_stream);
+        }
+
+        public void Deserialize(BinaryReader _stream, ContentManager _content)
+        {
+            int modelCount = _stream.ReadInt32();
+            for (int count = 0; count < modelCount; count++) 
+            {
+                Models m = new();
+                m.Deserialize(_stream, _content);
+                m_models.Add(m);
+            }
+            m_camera.Deserialize(_stream, _content);
         }
     }
 }
