@@ -59,6 +59,7 @@ namespace Editor
 
             m_level = new();
             m_level.LoadContent(Content);
+            AdjustAspectRatio();
 
             // TODO: use this.Content to load your game content here
         }
@@ -80,6 +81,12 @@ namespace Editor
             m_level.Render();
 
             base.Draw(gameTime);
+        }
+
+        public void AdjustAspectRatio()
+        {
+            Camera c = m_level.GetCamera();
+            c.Update(c.Position, _graphics.GraphicsDevice.Viewport.AspectRatio);
         }
     }
 }

@@ -59,7 +59,7 @@
             // exitToolStripMenuItem
             // 
             exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            exitToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            exitToolStripMenuItem.Size = new System.Drawing.Size(92, 22);
             exitToolStripMenuItem.Text = "Exit";
             exitToolStripMenuItem.Click += exitToolStripMenuItem_Click;
             // 
@@ -68,6 +68,10 @@
             splitContainer.Dock = System.Windows.Forms.DockStyle.Fill;
             splitContainer.Location = new System.Drawing.Point(0, 24);
             splitContainer.Name = "splitContainer";
+            // 
+            // splitContainer.Panel1
+            // 
+            splitContainer.Panel1.SizeChanged += splitContainer_Panel1_SizeChanged;
             splitContainer.Size = new System.Drawing.Size(800, 404);
             splitContainer.SplitterDistance = 600;
             splitContainer.TabIndex = 1;
@@ -100,6 +104,7 @@
             Name = "FormEditor";
             Text = "OUR COOL EDITOR";
             Load += FormEditor_Load;
+            SizeChanged += FormEditor_SizeChanged;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer).EndInit();
