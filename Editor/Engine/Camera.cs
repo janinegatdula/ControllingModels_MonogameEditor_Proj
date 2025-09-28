@@ -5,13 +5,15 @@ using System.Linq;
 //using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
+using Editor.Engine.Interfaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 
-namespace Editor
+namespace Editor.Engine
 {
-    internal class Camera : ISerializable
+    internal class Camera : ISerializable //RESPONSIBLE FOR THE LOOK OF THE VIEWER ON THE EDITOR
     {
+        //Default variables
         public Vector3 Position { get; set; } = new Vector3(0, 0, 0);
         public Matrix View { get; set; } = Matrix.Identity;
         public Matrix Projection { get; set;} = Matrix.Identity;
@@ -28,6 +30,7 @@ namespace Editor
 
         public void Update(Vector3 _position, float _aspectRatio)
         {
+            //behavior of the camera is done
             Position = _position;
             AspectRatio = _aspectRatio;
             View = Matrix.CreateLookAt(Position, new Vector3(0, 0, 0), Vector3.Up);
@@ -35,7 +38,7 @@ namespace Editor
             Projection = Matrix.CreatePerspectiveFieldOfView(MathHelper.ToRadians(45), AspectRatio, NearPlane, FarPlane);
         }
 
-        public void Serialize(BinaryWriter _stream)
+        public void Serialize(BinaryWriter _stream) //save method
         {
             HelpSerialize.Vec3(_stream, Position);
             _stream.Write(NearPlane);
@@ -43,7 +46,7 @@ namespace Editor
             _stream.Write(AspectRatio);
         }
 
-        public void Deserialize(BinaryReader _stream, ContentManager _content)
+        public void Deserialize(BinaryReader _stream, ContentManager _content) //load method
         {
             Position = HelpDeserialize.Vec3(_stream);
             NearPlane = _stream.ReadSingle();

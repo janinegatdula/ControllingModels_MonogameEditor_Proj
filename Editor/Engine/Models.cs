@@ -9,19 +9,19 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 
-namespace Editor
+namespace Editor.Engine
 {
-    internal class Models
+    internal class Models //RESPONSIBLE FOR THE OBJECT CREATION IN THE LEVEL
     {
         //accessors
-        public Model Mesh { get; set; }
-        public Effect Shader { get; set; }
+        public Model Mesh { get; set; } //model
+        public Effect Shader { get; set; } //shader
         public Vector3 Position { get => m_position; set { m_position = value; } }
         public Vector3 Rotation { get => m_rotation; set { m_rotation = value; } }
-        public float Scale { get; set; }
+        public float Scale { get; set; } //size
 
         //texturing
-        public Texture Texture { get; set; }
+        public Texture Texture { get; set; } //texture
 
         //members
         private Vector3 m_position;
@@ -31,10 +31,11 @@ namespace Editor
 
         public Models(ContentManager _content, string _model, string _texture, string _effect, Vector3 _position, float _scale)
         {
+            //create model
            Create(_content, _model, _texture, _effect, _position, _scale);
         }
 
-        public void SetShader(Effect _effect)
+        public void SetShader(Effect _effect) //set shader
         {
             Shader = _effect;
             foreach(ModelMesh mesh in Mesh.Meshes)
@@ -46,6 +47,7 @@ namespace Editor
             }
         }
 
+        //create model
         public void Create(ContentManager _content, string _model, string _texture, string _effect, Vector3 _position, float _scale)
         {
             Mesh = _content.Load<Model>(_model);
@@ -59,12 +61,13 @@ namespace Editor
             Scale = _scale;
         }
 
+        //get behaviour of model
         public Matrix GetTransform()
         {
             return Matrix.CreateScale(Scale) * Matrix.CreateFromYawPitchRoll(Rotation.Y, Rotation.X, Rotation.Z) * Matrix.CreateTranslation(Position);
         }
 
-        public void Render(Matrix _view, Matrix _projection)
+        public void Render(Matrix _view, Matrix _projection) //render method
         {
             m_position.X += 0.001f;
             m_rotation.Y += 0.005f;
@@ -79,7 +82,7 @@ namespace Editor
             }
         }
 
-        public void Serialize(BinaryWriter _stream)
+        public void Serialize(BinaryWriter _stream) //save method
         {
             _stream.Write(Mesh.Tag.ToString());
             _stream.Write(Texture.Tag.ToString());
@@ -91,7 +94,7 @@ namespace Editor
             _stream.Write(Scale);
         }
 
-        public void Deserialize(BinaryReader _stream, ContentManager _content) 
+        public void Deserialize(BinaryReader _stream, ContentManager _content) //load method
         { 
             string mesh = _stream.ReadString();
             string texture = _stream.ReadString();  

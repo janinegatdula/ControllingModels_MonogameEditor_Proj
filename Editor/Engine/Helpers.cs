@@ -7,9 +7,10 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Xna.Framework;
 
-namespace Editor
+namespace Editor.Engine 
 {
-    internal class HelpSerialize
+    //HELPER METHODS
+    internal class HelpSerialize //save method
     {
         public static void Vec3(BinaryWriter _stream, Vector3 _vector)
         {
@@ -19,7 +20,7 @@ namespace Editor
         }
     }
 
-    internal class HelpDeserialize
+    internal class HelpDeserialize //load method
     {
         public static Vector3 Vec3(BinaryReader _stream)
         {

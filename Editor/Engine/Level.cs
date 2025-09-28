@@ -4,23 +4,24 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Editor.Engine.Interfaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
-namespace Editor
+namespace Editor.Engine
 {
-    internal class Level : ISerializable
+    internal class Level : ISerializable //RESPONSIBLE FOR INITIALIZING THE CONTENTS OF THE LEVEL
     {
         //accessors
-        public Camera GetCamera() { return m_camera; }
+        public Camera GetCamera() { return m_camera; } //Level has its camera
 
         //members
-        private List<Models> m_models = new();
+        private List<Models> m_models = new(); //level has its list of models
         private Camera m_camera = new(new Vector3(0, 2, 2), 16 / 9);
 
         public Level() { }
 
-        public void LoadContent(ContentManager _content)
+        public void LoadContent(ContentManager _content) //load the content models into the level
         {
             //Models teapot = new(_content.Load<Model>("Teapot"), _content.Load<Texture>("Metal"), Vector3.Zero, 1.0f);
             Models teapot = new(_content, "Teapot", "Metal", "MyShader", Vector3.Zero, 1.0f);
@@ -28,20 +29,20 @@ namespace Editor
             AddModel(teapot);
         }
 
-        public void AddModel(Models _model)
+        public void AddModel(Models _model) //add model method
         {
             m_models.Add(_model);
         }
 
-        public void Render()
+        public void Render() //render method
         {
-            foreach (Models m in m_models)
+            foreach (Models m in m_models) //for each models
             {
                 m.Render(m_camera.View, m_camera.Projection);
             }
         }
 
-        public void Serialize(BinaryWriter _stream)
+        public void Serialize(BinaryWriter _stream) //save method
         {
             _stream.Write(m_models.Count);
             foreach (var model in m_models)
@@ -51,7 +52,7 @@ namespace Editor
             m_camera.Serialize(_stream);
         }
 
-        public void Deserialize(BinaryReader _stream, ContentManager _content)
+        public void Deserialize(BinaryReader _stream, ContentManager _content) //load method
         {
             int modelCount = _stream.ReadInt32();
             for (int count = 0; count < modelCount; count++) 
