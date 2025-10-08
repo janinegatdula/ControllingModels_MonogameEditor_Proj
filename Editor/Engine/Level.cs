@@ -8,6 +8,8 @@ using Editor.Engine.Interfaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using System.Windows.Forms;
+
 namespace Editor.Engine
 {
     internal class Level : ISerializable //RESPONSIBLE FOR INITIALIZING THE CONTENTS OF THE LEVEL
@@ -27,6 +29,52 @@ namespace Editor.Engine
             Models teapot = new(_content, "Teapot", "Metal", "MyShader", Vector3.Zero, 1.0f);
             //teapot.SetShader(_content.Load<Effect>("MyShader"));
             AddModel(teapot);
+
+            teapot = new(_content, "Teapot", "Metal", "MyShader", new Vector3(1, 0, 0), 1.0f);
+            AddModel(teapot);
+        }
+
+        public void Update(float _delta)
+        {
+            InputController ic = InputController.Instance;
+            Vector3 translate = Vector3.Zero;
+
+            if (ic.IsKeyDown(Keys.Left)) translate.X += -10; //if key pressed is left
+            if (ic.IsKeyDown(Keys.Right)) translate.X += 10; //if right is pressed
+            if (ic.IsKeyDown(Keys.Menu)) //alt key
+            {
+                if (ic.IsKeyDown(Keys.Up)) translate.Z += 1;
+                if (ic.IsKeyDown(Keys.Down)) translate.Z += -1;
+            }
+            else
+            {
+                if (ic.IsKeyDown(Keys.Up)) translate.Y += 10;
+                if (ic.IsKeyDown(Keys.Down)) translate.Y += -10;
+            }
+            if (ic.IsButtonDown(MouseButtons.Middle))
+            {
+                Vector2 dir = ic.MousePosition - ic.LastPosition;
+                translate.X =- dir.X;
+                translate.Y = dir.Y;
+            }
+            if (ic.GetWheel() != 0)
+            {
+                translate.Z = ic.GetWheel() * 2;
+            }
+            if (translate != Vector3.Zero)
+            {
+                m_camera.Translate(translate * 0.001f);
+            }
+            if (ic.IsButtonDown(MouseButtons.Right))
+            {
+                Vector2 dir = ic.MousePosition - ic.LastPosition;
+                if(dir != Vector2.Zero)
+                {
+                    Vector3 movement = new Vector3(dir.Y, dir.X, 0) * _delta;
+                    m_camera.Rotate(movement);
+                }
+            }
+
         }
 
         public void AddModel(Models _model) //add model method
@@ -63,5 +111,11 @@ namespace Editor.Engine
             }
             m_camera.Deserialize(_stream, _content);
         }
+
+        public override string ToString()
+        {
+           return m_camera.ToString();
+        }
     }
+
 }

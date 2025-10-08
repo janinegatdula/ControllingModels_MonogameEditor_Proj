@@ -39,6 +39,11 @@ namespace Editor.Editor
             Levels.Add(CurrentLevel); // the level is added to the list under project
         }
 
+        public void Update(float _delta)
+        {
+            CurrentLevel?.Update(_delta);
+        }
+
         public void Render() //render method
         {
             CurrentLevel.Render(); //level is called to render
