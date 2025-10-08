@@ -4,8 +4,9 @@ using System.Threading;
 using Editor.Editor;
 
 //set STA for openfiledialog to work
-Thread.CurrentThread.SetApartmentState(ApartmentState.Unknown);
-Thread.CurrentThread.SetApartmentState(ApartmentState.STA);
+Thread t = Thread.CurrentThread;
+t.SetApartmentState(ApartmentState.Unknown);
+t.SetApartmentState(ApartmentState.STA);
 
 
 //CREATE EDITOR

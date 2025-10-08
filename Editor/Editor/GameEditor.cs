@@ -11,9 +11,12 @@ namespace Editor.Editor
         internal Project Project { get; set; } //remove level line, add project
 
         private GraphicsDeviceManager _graphics;
-        private SpriteBatch _spriteBatch;
+       
 
         private FormEditor m_parent; //reference to the windows form
+
+        private SpriteBatch m_spriteBatch;
+        private FontController m_fonts;
 
         public GameEditor() //base constructor
         {
@@ -35,9 +38,9 @@ namespace Editor.Editor
         protected override void Initialize()
         {
             // TODO: Add your initialization logic here
-            RasterizerState state = new RasterizerState();
+            /*RasterizerState state = new RasterizerState();
             state.CullMode = CullMode.None;
-            GraphicsDevice.RasterizerState = state;
+            GraphicsDevice.RasterizerState = state;*/
 
             base.Initialize();
         }
@@ -46,6 +49,9 @@ namespace Editor.Editor
         {
 
             // TODO: use this.Content to load your game content here
+            m_spriteBatch = new(GraphicsDevice);
+            m_fonts = new();
+            m_fonts.LoadContent(Content);
         }
 
         protected override void Update(GameTime gameTime)
@@ -59,7 +65,17 @@ namespace Editor.Editor
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
-            if (Project != null) Project.Render();
+            if (Project != null)
+            {
+                RasterizerState state = new RasterizerState();
+                state.CullMode = CullMode.None;
+                GraphicsDevice.RasterizerState = state;
+
+                Project.Render();
+                m_spriteBatch.Begin();
+                m_fonts.Draw(m_spriteBatch, 20, InputController.Instance.ToString(), new Vector2(20, 20), Color.White);
+                m_spriteBatch.End();
+            }
 
             base.Draw(gameTime);
         }
