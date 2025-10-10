@@ -2,6 +2,9 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+//using System.Runtime.Serialization;
+using Editor.Engine.Interfaces;
+
 //using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
@@ -11,7 +14,7 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace Editor.Engine
 {
-    internal class Models //RESPONSIBLE FOR THE OBJECT CREATION IN THE LEVEL
+    internal class Models : ISerializable //RESPONSIBLE FOR THE OBJECT CREATION IN THE LEVEL
     {
         //accessors
         public Model Mesh { get; set; } //model
@@ -19,6 +22,7 @@ namespace Editor.Engine
         public Vector3 Position { get => m_position; set { m_position = value; } }
         public Vector3 Rotation { get => m_rotation; set { m_rotation = value; } }
         public float Scale { get; set; } //size
+        public bool Selected {get; set; } = false;
 
         //texturing
         public Texture Texture { get; set; } //texture
@@ -75,6 +79,7 @@ namespace Editor.Engine
             Shader.Parameters["World"].SetValue(GetTransform());
             Shader.Parameters["WorldViewProjection"].SetValue(GetTransform() * _view *  _projection);
             Shader.Parameters["Texture"].SetValue(Texture);
+            Shader.Parameters["Tint"].SetValue(Selected);
 
             foreach (ModelMesh mesh in Mesh.Meshes)
             {

@@ -98,6 +98,7 @@ namespace Editor.Editor
             if (Project == null) return;
          
             Camera c = Project.CurrentLevel.GetCamera();
+            c.Viewport = _graphics.GraphicsDevice.Viewport;
             c.Update(c.Position, _graphics.GraphicsDevice.Viewport.AspectRatio);
         }
 

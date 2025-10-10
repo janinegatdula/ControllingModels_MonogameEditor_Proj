@@ -34,7 +34,7 @@ namespace Editor.Engine
             AddModel(teapot);
         }
 
-        public void Update(float _delta)
+        public void HandleTranslate()
         {
             InputController ic = InputController.Instance;
             Vector3 translate = Vector3.Zero;
@@ -65,16 +65,53 @@ namespace Editor.Engine
             {
                 m_camera.Translate(translate * 0.001f);
             }
+
+        }
+
+        private void HandleRotate(float _delta)
+        {
+            InputController ic = InputController.Instance;
             if (ic.IsButtonDown(MouseButtons.Right))
             {
                 Vector2 dir = ic.MousePosition - ic.LastPosition;
-                if(dir != Vector2.Zero)
+                if (dir != Vector2.Zero)
                 {
                     Vector3 movement = new Vector3(dir.Y, dir.X, 0) * _delta;
                     m_camera.Rotate(movement);
                 }
             }
+        }
 
+        private void HandlePick()
+        {
+            InputController ic = InputController.Instance;
+            if (ic.IsButtonDown(MouseButtons.Left))
+            {
+                Ray r = ic.GetPickRay(m_camera);
+                foreach (Models model in m_models)
+                {
+                    model.Selected = false;
+                    foreach(ModelMesh mesh in model.Mesh.Meshes) //checks if there is collission when clicking
+                    {
+                        BoundingSphere s = mesh.BoundingSphere;
+                        s = s.Transform(model.GetTransform());
+                        float? f = r.Intersects(s); //checks if float has value or ray has interesected with smth
+                        if (f.HasValue)
+                        {
+                            model.Selected = true;
+                        }
+                    }
+                }
+
+
+            }
+        }
+
+        public void Update(float _delta)
+        {
+            HandleTranslate();  
+            HandleRotate(_delta);
+            HandlePick();
         }
 
         public void AddModel(Models _model) //add model method

@@ -1,13 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-//using System.Numerics;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.IO;
+using Editor.Engine;
 using Editor.Engine.Interfaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
 
 namespace Editor.Engine
 {
@@ -22,6 +18,8 @@ namespace Editor.Engine
         public float FarPlane { get; set; } = 1000f;
 
         public float AspectRatio { get; set; } = 16 / 9;
+        public Viewport Viewport { get; set; }
+
         public Camera() { }
 
         public Camera(Vector3 _position, float _aspectRatio)
