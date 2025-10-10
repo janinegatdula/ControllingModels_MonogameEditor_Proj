@@ -63,7 +63,20 @@ namespace Editor.Engine
             }
             if (translate != Vector3.Zero)
             {
-                m_camera.Translate(translate * 0.001f);
+                bool modelTranslated = false;
+                foreach(Models model in m_models)
+                {
+                    if (model.Selected)
+                    {
+                        modelTranslated = true;
+                        model.Translate(translate / 1000, m_camera);
+                    }
+                }
+                if (!modelTranslated)
+                {
+                    m_camera.Translate(translate * 0.001f);
+                }
+               
             }
 
         }
@@ -71,13 +84,46 @@ namespace Editor.Engine
         private void HandleRotate(float _delta)
         {
             InputController ic = InputController.Instance;
-            if (ic.IsButtonDown(MouseButtons.Right))
+            if ((ic.IsButtonDown(MouseButtons.Right)) && (!ic.IsKeyDown(Keys.Menu)))
             {
                 Vector2 dir = ic.MousePosition - ic.LastPosition;
                 if (dir != Vector2.Zero)
                 {
                     Vector3 movement = new Vector3(dir.Y, dir.X, 0) * _delta;
-                    m_camera.Rotate(movement);
+                    bool modelRotated = false;
+                    foreach (Models model in m_models)
+                    {
+                        if (model.Selected)
+                        {
+                            modelRotated = true;
+                            model.Rotation += movement;
+                        }
+                    }
+                    if (!modelRotated)
+                    {
+                        m_camera.Rotate(movement);
+                    }
+                    
+                }
+            }
+        }
+
+        private void HandleScale(float _delta)
+        {
+            InputController ic = InputController.Instance;
+            if ((ic.IsButtonDown(MouseButtons.Right)) && (ic.IsKeyDown(Keys.Menu)))
+            {
+                float l = ic.MousePosition.X - ic.LastPosition.X;
+                if (l != 0)
+                {
+                    l *= _delta;
+                    foreach(Models model in m_models)
+                    {
+                        if (model.Selected)
+                        {
+                            model.Scale += 1;
+                        }
+                    }
                 }
             }
         }
@@ -111,6 +157,7 @@ namespace Editor.Engine
         {
             HandleTranslate();  
             HandleRotate(_delta);
+            HandleScale(_delta);
             HandlePick();
         }
 
@@ -151,7 +198,17 @@ namespace Editor.Engine
 
         public override string ToString()
         {
-           return m_camera.ToString();
+            string s = string.Empty;
+            foreach(Models m in m_models)
+            {
+                if (m.Selected)
+                {
+                    s += "\nModel: Pos: " + m.Position.ToString() +
+                        " Rot: " + m.Rotation.ToString();
+                }
+            }
+
+           return m_camera.ToString() + s;
         }
     }
 
