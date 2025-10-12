@@ -166,7 +166,7 @@ namespace Editor.Engine
             m_models.Add(_model);
         }
 
-        public List<Models> GetSelectedModels()
+        public List<Models> GetSelectedModels() //gives list of selected models
         {
             List<Models> models = new List<Models>();
             foreach(var model in m_models)

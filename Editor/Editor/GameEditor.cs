@@ -75,7 +75,7 @@ namespace Editor.Editor
                 {
                     m_parent.propertyGrid.SelectedObject = null;
                 }
-                else if(models.Count > 1)
+                else if(models.Count > 1) //add models to array
                 {
                     m_parent.propertyGrid.SelectedObjects = models.ToArray();
                 }
