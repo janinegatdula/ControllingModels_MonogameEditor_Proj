@@ -39,9 +39,9 @@ namespace Editor
             exitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             toolStripMenuItem1 = new System.Windows.Forms.ToolStripSeparator();
             splitContainer = new System.Windows.Forms.SplitContainer();
+            propertyGrid = new System.Windows.Forms.PropertyGrid();
             statusStrip1 = new System.Windows.Forms.StatusStrip();
             toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
-            propertyGrid = new System.Windows.Forms.PropertyGrid();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer).BeginInit();
             splitContainer.Panel2.SuspendLayout();
@@ -123,6 +123,14 @@ namespace Editor
             splitContainer.SplitterDistance = 600;
             splitContainer.TabIndex = 1;
             // 
+            // propertyGrid
+            // 
+            propertyGrid.Dock = System.Windows.Forms.DockStyle.Fill;
+            propertyGrid.Location = new System.Drawing.Point(0, 0);
+            propertyGrid.Name = "propertyGrid";
+            propertyGrid.Size = new System.Drawing.Size(196, 404);
+            propertyGrid.TabIndex = 0;
+            // 
             // statusStrip1
             // 
             statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { toolStripStatusLabel1 });
@@ -138,14 +146,6 @@ namespace Editor
             toolStripStatusLabel1.Name = "toolStripStatusLabel1";
             toolStripStatusLabel1.Size = new System.Drawing.Size(54, 17);
             toolStripStatusLabel1.Text = "ToolStrip";
-            // 
-            // propertyGrid
-            // 
-            propertyGrid.Dock = System.Windows.Forms.DockStyle.Fill;
-            propertyGrid.Location = new System.Drawing.Point(0, 0);
-            propertyGrid.Name = "propertyGrid";
-            propertyGrid.Size = new System.Drawing.Size(196, 404);
-            propertyGrid.TabIndex = 0;
             // 
             // FormEditor
             // 

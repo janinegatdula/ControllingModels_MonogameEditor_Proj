@@ -19,7 +19,9 @@ namespace Editor.Engine
     internal class Models : ISerializable, INotifyPropertyChanged//RESPONSIBLE FOR THE OBJECT CREATION IN THE LEVEL
     {
         //accessors
+        [Browsable(false)]
         public Model Mesh { get; set; } //model
+        [Browsable(false)]
         public Effect Shader { get; set; } //shader
         public Vector3 Position { get => m_position; 
             set {
@@ -43,6 +45,7 @@ namespace Editor.Engine
         public bool Selected {get; set; } = false;
 
         //texturing
+        [Browsable(false)]
         public Texture Texture { get; set; } //texture
 
         //members
