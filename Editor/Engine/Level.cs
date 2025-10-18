@@ -19,19 +19,19 @@ namespace Editor.Engine
 
         //members
         private List<Models> m_models = new(); //level has its list of models
-        private Camera m_camera = new(new Vector3(0, 2, 2), 16 / 9);
+        private Camera m_camera = new(new Vector3(0, 0, -20), 16 / 9);
 
         public Level() { }
 
         public void LoadContent(ContentManager _content) //load the content models into the level
         {
             //Models teapot = new(_content.Load<Model>("Teapot"), _content.Load<Texture>("Metal"), Vector3.Zero, 1.0f);
-            Models teapot = new(_content, "Teapot", "Metal", "MyShader", Vector3.Zero, 1.0f);
+            Models teapot = new(_content, "Teapot", "Metal", "MyShader", new Vector3(0, 0, 0), 15.0f);
             //teapot.SetShader(_content.Load<Effect>("MyShader"));
             AddModel(teapot);
 
-            teapot = new(_content, "Teapot", "Metal", "MyShader", new Vector3(1, 0, 0), 1.0f);
-            AddModel(teapot);
+            /*teapot = new(_content, "Teapot", "Metal", "MyShader", new Vector3(1, 0, 0), 1.0f);
+            AddModel(teapot);*/
         }
 
         public void HandleTranslate()
