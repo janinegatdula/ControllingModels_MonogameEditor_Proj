@@ -70,19 +70,31 @@ namespace Editor.Editor
                 Project.Update((float)(gameTime.ElapsedGameTime.TotalMilliseconds / 1000));
                 InputController.Instance.Clear();
 
-                var models = Project.CurrentLevel.GetSelectedModels();
-                if(models.Count == 0)
+
+                var level = Project.CurrentLevel;
+
+                if (level.SelectionUpdated) //put it inside to detect whether a change occured
                 {
-                    m_parent.propertyGrid.SelectedObject = null;
+                    var models = level.GetSelectedModels();
+
+                    if (models.Count == 0)
+                    {
+                        m_parent.propertyGrid.SelectedObject = null;
+                    }
+                    else if (models.Count > 1) //add models to array
+                    {
+                        m_parent.propertyGrid.SelectedObjects = models.ToArray();
+                    }
+                    else
+                    {
+                        m_parent.propertyGrid.SelectedObject = models[0];
+                    }
+
+                    level.SelectionUpdated = false;
                 }
-                else if(models.Count > 1) //add models to array
-                {
-                    m_parent.propertyGrid.SelectedObjects = models.ToArray();
-                }
-                else
-                {
-                    m_parent.propertyGrid.SelectedObject = models[0];
-                }
+
+                
+               
             }
 
             base.Update(gameTime);

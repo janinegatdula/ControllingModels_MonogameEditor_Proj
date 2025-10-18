@@ -21,7 +21,16 @@ namespace Editor.Engine
         private List<Models> m_models = new(); //level has its list of models
         private Camera m_camera = new(new Vector3(0, 0, -20), 16 / 9);
 
+        private bool m_selectionUpdated = false;
+
+
         public Level() { }
+
+        public bool SelectionUpdated
+        {
+            get { return m_selectionUpdated; }
+            set { m_selectionUpdated = value; }
+        }
 
         public void LoadContent(ContentManager _content) //load the content models into the level
         {
@@ -133,10 +142,15 @@ namespace Editor.Engine
             InputController ic = InputController.Instance;
             if (ic.IsButtonDown(MouseButtons.Left))
             {
+                bool selected = false;
+                bool changed = false;
+
                 Ray r = ic.GetPickRay(m_camera);
                 foreach (Models model in m_models)
                 {
+                    bool prevSelected = model.Selected;
                     model.Selected = false;
+
                     foreach(ModelMesh mesh in model.Mesh.Meshes) //checks if there is collission when clicking
                     {
                         BoundingSphere s = mesh.BoundingSphere;
@@ -145,10 +159,20 @@ namespace Editor.Engine
                         if (f.HasValue)
                         {
                             model.Selected = true;
+                            selected = true;
                         }
+                    }
+
+                    if (prevSelected != model.Selected)
+                    {
+                        changed = true;
                     }
                 }
 
+                if (changed) //only when the model is selected and changed does it turn true
+                {
+                    m_selectionUpdated = true;
+                }
 
             }
         }
