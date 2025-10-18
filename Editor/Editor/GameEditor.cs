@@ -77,6 +77,11 @@ namespace Editor.Editor
                 {
                     var models = level.GetSelectedModels();
 
+                    if(m_parent.propertyGrid.SelectedObject is Models prevModel)
+                    {
+                        prevModel.PropertyChanged -= Model_PropertyChanged; 
+                    }
+
                     if (models.Count == 0)
                     {
                         m_parent.propertyGrid.SelectedObject = null;
@@ -84,10 +89,21 @@ namespace Editor.Editor
                     else if (models.Count > 1) //add models to array
                     {
                         m_parent.propertyGrid.SelectedObjects = models.ToArray();
+
+                        foreach (var model in models)
+                        {
+                            model.PropertyChanged -= Model_PropertyChanged;
+                            model.PropertyChanged += Model_PropertyChanged;
+                        }
                     }
                     else
                     {
-                        m_parent.propertyGrid.SelectedObject = models[0];
+                        var model = models[0];
+                        m_parent.propertyGrid.SelectedObject = model;
+
+                        model.PropertyChanged -= Model_PropertyChanged;
+                        model.PropertyChanged += Model_PropertyChanged;
+
                     }
 
                     level.SelectionUpdated = false;
@@ -98,6 +114,18 @@ namespace Editor.Editor
             }
 
             base.Update(gameTime);
+        }
+
+
+
+        private void Model_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            //throw new System.NotImplementedException();
+
+            if(m_parent?.propertyGrid != null)
+            {
+                m_parent.propertyGrid.Refresh();
+            }
         }
 
         protected override void Draw(GameTime gameTime)

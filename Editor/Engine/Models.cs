@@ -12,15 +12,33 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 
+using System.ComponentModel;
+
 namespace Editor.Engine
 {
-    internal class Models : ISerializable //RESPONSIBLE FOR THE OBJECT CREATION IN THE LEVEL
+    internal class Models : ISerializable, INotifyPropertyChanged//RESPONSIBLE FOR THE OBJECT CREATION IN THE LEVEL
     {
         //accessors
         public Model Mesh { get; set; } //model
         public Effect Shader { get; set; } //shader
-        public Vector3 Position { get => m_position; set { m_position = value; } }
-        public Vector3 Rotation { get => m_rotation; set { m_rotation = value; } }
+        public Vector3 Position { get => m_position; 
+            set {
+                if (m_position != value)
+                {
+                    m_position = value;
+                    OnPropertyChanged(nameof(Position));
+                }
+            } 
+        }
+        public Vector3 Rotation { get => m_rotation; 
+            set {
+                if (m_rotation != value)
+                {
+                    m_rotation = value;
+                    OnPropertyChanged(nameof(Rotation));
+                }                
+            } 
+        }
         public float Scale { get; set; } //size
         public bool Selected {get; set; } = false;
 
@@ -129,6 +147,13 @@ namespace Editor.Engine
 
             Scale = _stream.ReadSingle();
             Create(_content, mesh, texture, shader, Position, Scale);
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        protected void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }
