@@ -23,6 +23,7 @@ namespace Editor.Engine
         public Model Mesh { get; set; } //model
         [Browsable(false)]
         public Effect Shader { get; set; } //shader
+        [Category("Transformation")]
         public Vector3 Position { get => m_position; 
             set {
                 if (m_position != value)
@@ -32,6 +33,8 @@ namespace Editor.Engine
                 }
             } 
         }
+
+        [Category("Transformation")]
         public Vector3 Rotation { get => m_rotation; 
             set {
                 if (m_rotation != value)
@@ -41,17 +44,48 @@ namespace Editor.Engine
                 }                
             } 
         }
-        public float Scale { get; set; } //size
+
+        [Category("Transformation")]
+        public float Scale { get => m_scale;
+            set {
+                if (m_scale != value)
+                {
+                    m_scale = value;
+                    OnPropertyChanged(nameof(Scale));
+                }
+            }
+        } //size
+
+        [Category("State")]
         public bool Selected {get; set; } = false;
 
         //texturing
-        [Browsable(false)]
+        //[Browsable(false)]
         public Texture Texture { get; set; } //texture
 
         //members
         private Vector3 m_position;
         private Vector3 m_rotation;
+        private float m_scale;
+        private string m_diffuseTexture;
 
+/*        [Category("Appearance")]
+        [TypeConverter(typeof(DiffuseTextureConverter))]
+        public string DiffuseTexture
+        {
+            get => m_diffuseTexture;
+            set
+            {
+                if (m_diffuseTexture != value)
+                {
+                    m_diffuseTexture = value;
+                    OnPropertyChanged(nameof(DiffuseTexture));
+                    UpdateTexture();
+                }
+            }
+        }*/
+        
+ 
         public Models() { }
 
         public Models(ContentManager _content, string _model, string _texture, string _effect, Vector3 _position, float _scale)
@@ -84,6 +118,11 @@ namespace Editor.Engine
             SetShader(Shader);
             m_position = _position;
             Scale = _scale;
+        }
+
+        private void UpdateTexture()
+        {
+
         }
 
         public void Translate(Vector3 _translate, Camera _camera)
