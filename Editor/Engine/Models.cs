@@ -18,6 +18,8 @@ namespace Editor.Engine
 {
     internal class Models : ISerializable, INotifyPropertyChanged//RESPONSIBLE FOR THE OBJECT CREATION IN THE LEVEL
     {
+
+
         //accessors
         [Browsable(false)]
         public Model Mesh { get; set; } //model
@@ -60,7 +62,7 @@ namespace Editor.Engine
         public bool Selected {get; set; } = false;
 
         //texturing
-        //[Browsable(false)]
+        [Browsable(false)]
         public Texture Texture { get; set; } //texture
 
         //members
@@ -68,8 +70,9 @@ namespace Editor.Engine
         private Vector3 m_rotation;
         private float m_scale;
         private string m_diffuseTexture;
+        private ContentManager m_contentManager;
 
-/*        [Category("Appearance")]
+        [Category("Appearance")]
         [TypeConverter(typeof(DiffuseTextureConverter))]
         public string DiffuseTexture
         {
@@ -83,7 +86,7 @@ namespace Editor.Engine
                     UpdateTexture();
                 }
             }
-        }*/
+        }
         
  
         public Models() { }
@@ -109,6 +112,7 @@ namespace Editor.Engine
         //create model
         public void Create(ContentManager _content, string _model, string _texture, string _effect, Vector3 _position, float _scale)
         {
+            m_contentManager = _content;
             Mesh = _content.Load<Model>(_model);
             Mesh.Tag = _model;
             Texture = _content.Load<Texture>(_texture);
@@ -118,11 +122,30 @@ namespace Editor.Engine
             SetShader(Shader);
             m_position = _position;
             Scale = _scale;
+
+            DiffuseTexture = _texture;
         }
 
         private void UpdateTexture()
         {
+            if (string.IsNullOrEmpty(DiffuseTexture)) return;
 
+            string textureName = DiffuseTexture switch
+            {
+                "Grass" => "Grass",
+                "HeightMap" => "HeightMap",
+                "Metal" => "Metal",
+                _ => "Grass"
+            };
+
+            try
+            {
+                Texture = m_contentManager.Load<Texture>(textureName);
+                Texture.Tag = textureName;
+            }
+            catch {
+                Console.WriteLine($"Could not load texture {textureName}");
+            }
         }
 
         public void Translate(Vector3 _translate, Camera _camera)
@@ -189,6 +212,7 @@ namespace Editor.Engine
 
             Scale = _stream.ReadSingle();
             Create(_content, mesh, texture, shader, Position, Scale);
+            DiffuseTexture = texture;
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -196,6 +220,18 @@ namespace Editor.Engine
         protected void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        public class DiffuseTextureConverter : StringConverter
+        {
+            public override bool GetStandardValuesSupported(ITypeDescriptorContext context) => true;
+            public override bool GetStandardValuesExclusive(ITypeDescriptorContext context) => true;
+
+            public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext context)
+            {
+                return new StandardValuesCollection(new List<string> {"Grass", "HeightMap", "Metal" });
+            }
+           
         }
     }
 }
