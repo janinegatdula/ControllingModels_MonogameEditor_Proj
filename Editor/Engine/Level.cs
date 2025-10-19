@@ -142,8 +142,8 @@ namespace Editor.Engine
             InputController ic = InputController.Instance;
             if (ic.IsButtonDown(MouseButtons.Left))
             {
-                bool selected = false;
-                bool changed = false;
+                bool selected = false; //set selected as false
+                bool changed = false; //set if selection state is changed
 
                 Ray r = ic.GetPickRay(m_camera);
                 foreach (Models model in m_models)
@@ -163,7 +163,7 @@ namespace Editor.Engine
                         }
                     }
 
-                    if (prevSelected != model.Selected)
+                    if (prevSelected != model.Selected) //if the selection status is changed (previous selection is not the same as current)
                     {
                         changed = true;
                     }
@@ -171,7 +171,7 @@ namespace Editor.Engine
 
                 if (changed) //only when the model is selected and changed does it turn true
                 {
-                    m_selectionUpdated = true;
+                    m_selectionUpdated = true; //tells the proprty to update
                 }
 
             }
