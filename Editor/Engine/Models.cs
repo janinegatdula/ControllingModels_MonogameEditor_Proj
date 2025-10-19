@@ -26,6 +26,7 @@ namespace Editor.Engine
         [Browsable(false)]
         public Effect Shader { get; set; } //shader
         [Category("Transformation")]
+        [Description("Position of the model in world space")]
         public Vector3 Position { get => m_position; 
             set {
                 if (m_position != value)
@@ -37,6 +38,7 @@ namespace Editor.Engine
         }
 
         [Category("Transformation")]
+        [Description("Rotation of the model")]
         public Vector3 Rotation { get => m_rotation; 
             set {
                 if (m_rotation != value)
@@ -48,6 +50,7 @@ namespace Editor.Engine
         }
 
         [Category("Transformation")]
+        [Description("Scale of the model")]
         public float Scale { get => m_scale;
             set {
                 if (m_scale != value)
@@ -59,6 +62,7 @@ namespace Editor.Engine
         } //size
 
         [Category("State")]
+        [Description("Selection status")]
         public bool Selected {get; set; } = false;
 
         //texturing
@@ -73,6 +77,7 @@ namespace Editor.Engine
         private ContentManager m_contentManager;
 
         [Category("Appearance")]
+        [Description("Diffuse texture of the model")]
         [TypeConverter(typeof(DiffuseTextureConverter))]
         public string DiffuseTexture
         {
